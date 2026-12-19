@@ -1,26 +1,18 @@
-# ---------- Stage 1: Dependencies ----------
-FROM node:22.18.0-alpine3.22 AS builder
+# ---------- Stage 1: Source prep ----------
+FROM node:22.18.0-bookworm-slim AS builder
 
 WORKDIR /app
 
-COPY package*.json ./
-
-RUN npm ci --omit=dev
-
-COPY . .
+COPY package.json ./
+COPY src ./src
 
 # ---------- Stage 2: Runtime ----------
-FROM node:22.18.0-alpine3.22
+FROM gcr.io/distroless/nodejs22-debian12:nonroot
 
 WORKDIR /app
 
-COPY --from=builder /app .
-
-RUN addgroup -S appgroup && \
-    adduser -S appuser -G appgroup
-
-USER appuser
+COPY --from=builder /app /app
 
 EXPOSE 3000
 
-CMD ["node", "src/index.js"]
+CMD ["/app/src/index.js"]
