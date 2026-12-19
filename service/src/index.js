@@ -1,22 +1,37 @@
-const express = require("express");
+const http = require("http");
 const os = require("os");
 
-const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = Number(process.env.PORT || 3000);
+const appName = process.env.APP_NAME || "unknown";
+const version = process.env.VERSION || "unknown";
 
-app.get("/", (req, res) => {
-  res.status(200).json({
-    app: process.env.APP_NAME || "unknown",
-    version: process.env.VERSION || "unknown",
-    pod: os.hostname(),
-  });
+const server = http.createServer((req, res) => {
+  if (req.url === "/") {
+    const body = JSON.stringify({
+      app: appName,
+      version,
+      pod: os.hostname(),
+    });
+
+    res.writeHead(200, {
+      "Content-Type": "application/json",
+      "Content-Length": Buffer.byteLength(body),
+    });
+    res.end(body);
+    return;
+  }
+
+  if (req.url === "/healthz") {
+    res.writeHead(200, { "Content-Type": "text/plain; charset=utf-8" });
+    res.end("ok");
+    return;
+  }
+
+  res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
+  res.end("not found\n");
 });
 
-app.get("/healthz", (req, res) => {
-  res.sendStatus(200);
-});
-
-const server = app.listen(PORT, () => {
+server.listen(PORT, () => {
   console.log(`Server listening on port ${PORT}`);
 });
 
