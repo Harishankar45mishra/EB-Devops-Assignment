@@ -32,7 +32,10 @@ jobs:
         uses: azure/setup-helm@v4
 
       - name: Install Trivy
-        uses: aquasecurity/setup-trivy@v0.2.2
+        uses: aquasecurity/setup-trivy@e07451d2e059ed86c2870430ea286b3a9e0bf241
+        with:
+          version: v0.68.2
+          cache: true
 
       - name: Helm Lint
         run: helm lint chart/
