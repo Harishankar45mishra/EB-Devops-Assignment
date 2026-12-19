@@ -81,7 +81,7 @@ What it does:
 - loads the image into kind
 - installs the Helm chart into namespace `demo`
 
-The script is intended to be idempotent.
+The script is designed to be idempotent and can be run multiple times. Existing resources are reused where appropriate, allowing the environment to converge to the desired state without requiring manual cleanup.
 
 ## Verify Part 1–3
 
@@ -107,7 +107,7 @@ cd lab
 ./scenario.sh verify
 ```
 
-The fixed lab chart is in `lab/broken-chart/`.
+The supplied broken environment was investigated and corrected by modifying the Helm chart under `lab/broken-chart/`. The final chart passes all verification checks using `./scenario.sh verify`.
 
 The required session recording is committed in the same folder as:
 
@@ -183,7 +183,7 @@ I used ChatGPT to help with:
 - checking documentation wording
 - polishing the written answers
 
-I verified all changes locally before keeping them.
+All AI suggestions were treated as recommendations. I validated every change locally and only kept changes that I understood and could verify.
 
 ## Verification summary
 
