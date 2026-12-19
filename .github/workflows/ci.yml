@@ -31,12 +31,6 @@ jobs:
       - name: Set up Helm
         uses: azure/setup-helm@v4
 
-      - name: Install Trivy
-        uses: aquasecurity/setup-trivy@e07451d2e059ed86c2870430ea286b3a9e0bf241
-        with:
-          version: v0.68.2
-          cache: true
-
       - name: Helm Lint
         run: helm lint chart/
 
@@ -50,8 +44,9 @@ jobs:
             ./service
 
       - name: Scan Docker Image with Trivy
-        run: |
-          trivy image \
-            --severity HIGH,CRITICAL \
-            --exit-code 1 \
-            eb-debug-app:ci
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          scan-type: image
+          image-ref: eb-debug-app:ci
+          severity: HIGH,CRITICAL
+          exit-code: '1'
